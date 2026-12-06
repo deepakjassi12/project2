@@ -86,3 +86,15 @@ if (moreInfoBtn) {
     moreInfoBtn.setAttribute("aria-expanded", !isHidden);
   });
 }
+
+// Character counter (contact page)
+
+const yourMessage = document.querySelector("#yourMessage");
+const letterCount = document.querySelector("#letterCount");
+
+// Each time someone types, we count the letters in the message and update the number under the box.
+if (yourMessage) {
+  yourMessage.addEventListener("input", () => {
+    letterCount.textContent = `${yourMessage.value.length} characters`;
+  });
+}
