@@ -1,0 +1,31 @@
+// Deepak's Swim School - all the JavaScript for the 3 pages.
+// Some of this only runs on one page, so I check the element is there first with if.
+
+//  Program cards (home page) 
+
+// Here we take one program and build its card: photo, title, category, description and the two buttons.
+function cardHTML(program) {
+  return `
+    <div class="col-12 md:col-6 lg:col-4">
+      <div class="card h-100">
+        <img src="${program.image}" class="card-img-top w-100" alt="${program.title} at the pool">
+        <div class="card-body d-flex flex-column">
+          <h3 class="card-title">${program.title}</h3>
+          <p class="fg-3">${program.category} · ${program.ageGroup}</p>
+          <p>${program.description}</p>
+          <div class="card-btn-row">
+            <a href="detail.html" class="btn-solid theme-primary">Details</a>
+            <button type="button" class="fave-btn" data-id="${program.id}" aria-pressed="false">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// grabbing the empty spot on the home page where the cards go
+const programCards = document.querySelector("#programCards");
+
+// Here we loop through all the programs with map, join them together and put the cards on the page.
+if (programCards) {
+  programCards.innerHTML = programs.map(cardHTML).join("");
+}
