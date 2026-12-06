@@ -1,0 +1,138 @@
+/* Deepak's Swim School styles */
+
+/* my colours from the Figma style guide saved as variables, so I only have to change them in one spot */
+:root {
+  --blue: #006BB6;
+  --light-blue: #E3F2FC;
+  --orange: #F5821F;
+  --dark: #1E2A33;
+  --radius: 12px;
+  --space: 16px;
+
+  /* swapping Bootstrap's primary colour for my blue */
+  --bs-primary-bg: #006BB6;
+  --bs-primary-fg: #006BB6;
+  --bs-primary-fg-emphasis: #004F87;
+  --bs-primary-border: #006BB6;
+  --bs-primary-focus-ring: #006BB6;
+  --bs-primary-contrast: #ffffff;
+}
+
+/* making the Bootstrap solid buttons use my blue too */
+.btn-solid.theme-primary {
+  --bs-theme-bg: #006BB6;
+  --bs-theme-border: #006BB6;
+  --bs-theme-contrast: #ffffff;
+}
+
+/* when dark mode is on the light blue turns into a dark blue so the text doesn't disappear */
+[data-bs-theme="dark"] {
+  --light-blue: #10273A;
+}
+
+/* navbar and footer get the blue background with white text */
+.swim-nav,
+.swim-footer {
+  background-color: var(--blue);
+  color: white;
+}
+
+/* white links in the navbar */
+.swim-nav .navbar-brand,
+.swim-nav .nav-link {
+  color: white;
+}
+
+/* underline shows which page you're on */
+.swim-nav .nav-link.active {
+  text-decoration: underline;
+}
+
+/* on phones the drawer menu is blue as well, otherwise the white links would be invisible */
+.swim-nav .drawer {
+  background-color: var(--blue);
+  color: white;
+}
+
+/* orange pill for the saved number */
+.saved-pill {
+  background-color: var(--orange);
+  color: var(--dark);
+}
+
+/* light blue background behind the top section */
+.pool-hero {
+  background-color: var(--light-blue);
+}
+
+/* keeps the big photos the same height and crops them nicely */
+.pool-photo {
+  height: 340px;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* every card photo is 200px tall so the cards line up */
+.card-img-top {
+  height: 200px;
+  object-fit: cover;
+}
+
+/* the orange Save button, dark text so it's easy to read */
+.fave-btn {
+  background-color: var(--orange);
+  color: var(--dark);
+  border: none;
+  border-radius: 8px;
+  padding: 6px 16px;
+}
+
+/* outline once a program is saved, same as Lab 7 & 8 */
+.is-saved {
+  outline: 3px solid var(--bs-primary-border);
+}
+
+/* Flexbox #1: footer with the copyright on the left and photo credit on the right */
+.footer-flex {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+
+/* Flexbox #2: puts the Details and Save buttons in a row at the bottom of each card */
+.card-btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+}
+
+/* the light blue box around the program info */
+.program-info {
+  background-color: var(--light-blue);
+  border-radius: var(--radius);
+  padding: var(--space);
+}
+
+/* CSS Grid: 2 columns for the At a glance boxes */
+.glance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* each little blue box */
+.glance-box {
+  background-color: var(--blue);
+  color: white;
+  text-align: center;
+  padding: var(--space);
+  border-radius: var(--radius);
+}
+
+/* the big number in each box */
+.glance-number {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
