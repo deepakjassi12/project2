@@ -43,3 +43,30 @@ modeBtn.addEventListener("click", () => {
   modeBtn.textContent = goDark ? "Light mode" : "Dark mode";
   modeBtn.setAttribute("aria-pressed", goDark);
 });
+
+
+// Saved counter (home page)
+
+// a list to remember which programs are saved, plus the number in the navbar
+const savedIds = [];
+const savedNum = document.querySelector("#savedNum");
+
+// Only one listener for all the cards. It figures out which Save button got clicked and saves or unsaves it.
+if (programCards) {
+  programCards.addEventListener("click", event => {
+    const btn = event.target.closest(".fave-btn");
+    if (!btn) return;
+
+    const id = Number(btn.dataset.id);
+    const isSaved = btn.classList.toggle("is-saved");
+    btn.textContent = isSaved ? "Saved" : "Save";
+    btn.setAttribute("aria-pressed", isSaved);
+
+    if (isSaved) {
+      savedIds.push(id);
+    } else {
+      savedIds.splice(savedIds.indexOf(id), 1);
+    }
+    savedNum.textContent = savedIds.length;
+  });
+}
