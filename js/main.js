@@ -70,3 +70,19 @@ if (programCards) {
     savedNum.textContent = savedIds.length;
   });
 }
+
+
+
+// Read more / Show less (detail page)
+
+const moreInfoBtn = document.querySelector("#moreInfoBtn");
+const extraInfo = document.querySelector("#extraInfo");
+
+// Here we show or hide the extra paragraph and swap the button between Read more and Show less.
+if (moreInfoBtn) {
+  moreInfoBtn.addEventListener("click", () => {
+    const isHidden = extraInfo.classList.toggle("d-none");
+    moreInfoBtn.textContent = isHidden ? "Read more" : "Show less";
+    moreInfoBtn.setAttribute("aria-expanded", !isHidden);
+  });
+}
