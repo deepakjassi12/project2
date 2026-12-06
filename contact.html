@@ -48,6 +48,7 @@
     <h1>Register for a Program</h1>
     <p class="mb-4">Pick a program and send me a message. I'll get back to you with the next steps.</p>
 
+    <!-- registration form, the message box has a live letter counter under it -->
     <form style="max-width: 720px" action="#">
       <div class="row g-4">
         <div class="md:col-6">
@@ -84,7 +85,21 @@
             </select>
           </div>
         </div>
+        <div class="col-12">
+          <div class="form-field">
+            <label for="yourMessage" class="form-label">Message</label>
+            <textarea class="form-control" id="yourMessage" name="yourMessage" rows="5"></textarea>
+            <p id="letterCount">0 characters</p>
+          </div>
+        </div>
+        <div class="col-12">
+          <div class="form-field">
+            <input type="checkbox" class="check" id="okToContact" name="okToContact">
+            <label for="okToContact">I agree to be contacted by email.</label>
+          </div>
+        </div>
       </div>
+      <button type="submit" class="btn-solid theme-primary mt-4">Send</button>
     </form>
   </main>
 
