@@ -12,14 +12,40 @@
 </head>
 <body>
 
-  <header>
-  </header>
+  <nav class="navbar md:navbar-expand swim-nav">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Deepak's Swim School</a>
+      <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#swimMenu" aria-controls="swimMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" aria-hidden="true"></span>
+      </button>
+      <dialog class="drawer drawer-end" tabindex="-1" id="swimMenu" aria-labelledby="swimMenuLabel">
+        <div class="drawer-header">
+          <span class="drawer-title" id="swimMenuLabel">Menu</span>
+          <button type="button" class="btn-close" data-bs-dismiss="drawer" aria-label="Close"></button>
+        </div>
+        <div class="drawer-body">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="detail.html">Programs</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+          </ul>
+          <div class="hstack gap-2">
+            <button type="button" id="modeBtn" class="mode-btn" aria-pressed="false">Dark mode</button>
+            <span class="badge saved-pill">Saved: <span id="savedNum">0</span></span>
+          </div>
+        </div>
+      </dialog>
+    </div>
+  </nav>
 
   <main>
   </main>
 
-  <footer>
-  </footer>
-
-</body>
-</html>
+  <footer class="swim-footer py-4">
+    <div class="container
