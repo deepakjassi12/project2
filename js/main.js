@@ -29,3 +29,17 @@ const programCards = document.querySelector("#programCards");
 if (programCards) {
   programCards.innerHTML = programs.map(cardHTML).join("");
 }
+
+
+// Dark mode (every page)
+
+// Clicking this flips the page between light and dark, then changes the button text and aria-pressed to match.
+const modeBtn = document.querySelector("#modeBtn");
+
+modeBtn.addEventListener("click", () => {
+  const root = document.documentElement;
+  const goDark = root.getAttribute("data-bs-theme") !== "dark";
+  root.setAttribute("data-bs-theme", goDark ? "dark" : "light");
+  modeBtn.textContent = goDark ? "Light mode" : "Dark mode";
+  modeBtn.setAttribute("aria-pressed", goDark);
+});
