@@ -45,6 +45,27 @@
   </nav>
 
   <main>
+    <!-- top section with the welcome text and pool photo -->
+    <section class="pool-hero py-5">
+      <div class="container">
+        <div class="row g-4 align-items-center">
+          <div class="md:col-6">
+            <h1>Make a splash with Deepak's Swim School!</h1>
+            <p>Built from real experience as a City of Mississauga lifeguard and swim instructor. Whether you're blowing your first bubbles or chasing your lifeguard whistle, there's a spot in the pool for you. Dive in, find a program, and save your favourites!</p>
+            <a href="#swimPrograms" class="btn-solid theme-primary">Browse programs</a>
+          </div>
+          <div class="md:col-6">
+            <img src="images/swim_hero.jpg" class="pool-photo w-100" alt="Empty indoor swimming pool with blue water and lane ropes">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- the program cards show up here from data.js -->
+    <section class="container py-5" id="swimPrograms">
+      <h2 class="mb-4">Upcoming Programs</h2>
+      <div class="row g-4" id="programCards"></div>
+    </section>
   </main>
 
   <footer class="swim-footer py-4">
